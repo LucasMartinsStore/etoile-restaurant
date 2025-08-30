@@ -1,11 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-header',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './header.component.html',
-  styleUrl: './header.component.scss'
+  styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
+  readonly menuOpen = signal(false);
 
+  toggleMenu() {
+    this.menuOpen.update((value) => !value);
+  }
+
+  closeMenu() {
+    this.menuOpen.set(false);
+  }
 }

@@ -1,1 +1,22 @@
-<p>header works!</p>
+<nav class="header">
+  <div class="logo">
+    <p>Etoile restaurant</p>
+  </div>
+  <button
+    class="hamburger"
+    (click)="toggleMenu()"
+    aria-label="Abrir menu"
+    [attr.aria-expanded]="menuOpen()"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul class="nav-links" [class.open]="menuOpen()">
+    <li><a routerLink="/menu" (click)="closeMenu()">Cardápio</a></li>
+    <li><a routerLink="/about" (click)="closeMenu()">Sobre</a></li>
+    <li><a routerLink="/reservations" (click)="closeMenu()">Reservas</a></li>
+    <li><a routerLink="/login" (click)="closeMenu()">Login</a></li>
+    <li><a routerLink="/register" (click)="closeMenu()">Registrar</a></li>
+  </ul>
+</nav>
